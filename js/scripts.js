@@ -60,9 +60,9 @@ function loadGraphic(graphicNumber) {
     if (currentGraphic !== null && anim) {
         // HAY GRÁFICA CARGADA: Hacer reverse primero
         checkBothGraphicsAndHandleBarraInferior(currentGraphic, graphicNumber);
-        
-        anim.setDirection(-1);
-        anim.play();
+ anim.playSegments([24, 36], true);        
+        // anim.setDirection(-1);
+        // anim.play();
         
         anim.addEventListener('complete', function onReverseComplete() {
             anim.removeEventListener('complete', onReverseComplete);
@@ -97,8 +97,9 @@ function loadNewGraphic(graphicNumber) {
 
     anim.addEventListener('DOMLoaded', function() {
         currentGraphic = graphicNumber;
-        anim.setDirection(1);
-        anim.play();
+         anim.playSegments([0, 24], true);
+        // anim.setDirection(1);
+        // anim.play();
         isTransitioning = false;
     });
 }
@@ -247,8 +248,9 @@ function showBarraInferior() {
         console.log('Barra inferior cargada exitosamente');
         barraInferiorLoaded = true;
         barraInferiorVisible = true;
-        animBarraInferior.setDirection(1);
-        animBarraInferior.play();
+        animBarraInferior.playSegments([0, 24], true);
+        // animBarraInferior.setDirection(1);
+        // animBarraInferior.play();
     });
 }
 
@@ -257,8 +259,9 @@ function showBarraInferior() {
  */
 function hideBarraInferior() {
     if (animBarraInferior && barraInferiorLoaded && barraInferiorVisible) {
-        animBarraInferior.setDirection(-1);
-        animBarraInferior.play();
+       animBarraInferior.playSegments([24, 36], true);
+        // animBarraInferior.setDirection(-1);
+        // animBarraInferior.play();
         barraInferiorVisible = false;
     }
 }
@@ -272,9 +275,10 @@ function hideBarraInferior() {
  */
 function playAnimation() {
     if (anim && currentGraphic !== null) {
-        anim.setDirection(1);
-        //  anim.play();
-       anim.playSegments([0, 12], true);
+         anim.playSegments([0, 24], true);
+        // anim.setDirection(1);
+        // //  anim.play();
+    //    anim.playSegments([0, 12], true);
     }
 }
 
@@ -283,8 +287,9 @@ function playAnimation() {
  */
 function continuar() {
     if (anim && currentGraphic !== null) {
-        anim.setDirection(-1);
-        anim.play();
+         anim.playSegments([24, 36], true);
+        // anim.setDirection(-1);
+        // anim.play();
         
         // Si es CREDITOS, también sacar la barra inferior
         fetch('./json/data_' + currentGraphic + '.json')
@@ -320,7 +325,7 @@ function takeUbicador() {
             renderer: 'svg',
             loop: false,
             autoplay: false,
-            path: './json/misa2.json'
+            path: './json/logotipo.json'
         };
 
         animUbicador = lottie.loadAnimation(paramsUbicador);
