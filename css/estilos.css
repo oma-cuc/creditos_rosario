@@ -6,9 +6,11 @@
             width: 100%;
             overflow: hidden;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            /* background-image: url("../video/iglesia.jpg");
+             background-image: url("../video/iglesia.jpg");
             background-repeat: no-repeat;
-            background-position: center;  */
+            background-position: center;  
+             background-color: rgba(178, 140, 35, 0.6);  
+            background-blend-mode: multiply;
     
         }
 
